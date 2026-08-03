@@ -1,5 +1,6 @@
 package org.ebpts.resource;
 
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
@@ -13,6 +14,7 @@ import java.util.List;
 @Path("/api/usuarios")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
+@RolesAllowed({ "Administrador" })
 public class UsuarioResource {
 
     @Inject
@@ -29,6 +31,31 @@ public class UsuarioResource {
                 .status(Response.Status.CREATED)
                 .entity(usuarioService.saveUsuario(dto))
                 .build();
+    }
+
+    @PUT
+    @Path("{id}/estado")
+    public Response cambiarEstado(
+            @PathParam("id") Long id,
+            @QueryParam("activo") Boolean activo
+    ) {
+        usuarioService.updateEstado(id, activo);
+        return Response.noContent().build();
+    }
+
+    @GET
+    @Path("/{id}")
+    public UsuarioResponseDTO obtenerPorId(@PathParam("id") Long id) {
+        return usuarioService.getUsuarioById(id);
+    }
+
+    @PUT
+    @Path("{id}")
+    public UsuarioResponseDTO actualizar(
+            @PathParam("id") Long id,
+            UsuarioRequestDTO dto
+    ) {
+        return usuarioService.actualizarUsuario(id, dto);
     }
 
 }

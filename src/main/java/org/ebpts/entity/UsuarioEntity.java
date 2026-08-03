@@ -34,4 +34,10 @@ public class UsuarioEntity extends PanacheEntityBase {
     @JoinColumn(name = "id_rol", nullable = false)
     public RolEntity rol;
 
+    @Column(name = "activo")
+    public Boolean activo = true;
+
+    @Column(name = "email", unique = true)
+    public String email;
+
 }
