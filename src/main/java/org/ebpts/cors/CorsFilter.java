@@ -15,6 +15,7 @@ public class CorsFilter implements ContainerResponseFilter {
                        ContainerResponseContext response) {
 
         response.getHeaders().putSingle("Access-Control-Allow-Origin", "http://localhost:4200");
+        response.getHeaders().putSingle("Access-Control-Allow-Origin", "https://mwsghk4s-4200.brs.devtunnels.ms");
         response.getHeaders().putSingle("Access-Control-Allow-Headers", "origin, content-type, accept, authorization");
         response.getHeaders().putSingle("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS, PATCH");
         response.getHeaders().putSingle("Access-Control-Allow-Credentials", "true");

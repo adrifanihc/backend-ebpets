@@ -14,7 +14,7 @@ import java.util.List;
 @Path("/api/usuarios")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-@RolesAllowed({ "Administrador" })
+//@RolesAllowed({ "Administrador" })
 public class UsuarioResource {
 
     @Inject
